@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Local Sandbox",
+            "type": "al",
+            "request": "launch",
+            "environmentType": "OnPrem",
+            "server": "http://localhost:8080/BC252",
+            "serverInstance": "BC252",
+            "authentication": "Windows",
+            "startupObjectType": "Page",
+            "startupObjectId": 99501,
+            "breakOnError": "All",
+            "launchBrowser": true,
+            "schemaUpdateMode": "Synchronize",
+            "tenant": "default"
+        }
+    ]
+}

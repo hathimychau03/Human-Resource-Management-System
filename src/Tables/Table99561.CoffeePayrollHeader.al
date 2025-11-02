@@ -43,21 +43,21 @@ table 99561 "Coffee Payroll Header"
         {
             Caption = 'Department Code';
             DataClassification = CustomerContent;
-            TableRelation = "Coffee Department".Code;
+            TableRelation = "Coffee Master Data".Code where("Entry Type" = const(Department));
         }
 
         field(7; "Position Code"; Code[20])
         {
             Caption = 'Position Code';
             DataClassification = CustomerContent;
-            TableRelation = "Coffee Position".Code;
+            TableRelation = "Coffee Master Data".Code where("Entry Type" = const(Position));
         }
 
         field(8; "Salary Grade Code"; Code[20])
         {
             Caption = 'Salary Grade Code';
             DataClassification = CustomerContent;
-            TableRelation = "Coffee Salary Grade".Code;
+            TableRelation = "Coffee Master Data".Code where("Entry Type" = const("Salary Grade"));
         }
 
         field(9; "Basic Salary"; Decimal)

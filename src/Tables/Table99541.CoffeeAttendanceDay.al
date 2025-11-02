@@ -36,7 +36,7 @@ table 99541 "Coffee Attendance Day"
         {
             Caption = 'Schedule Entry';
             DataClassification = CustomerContent;
-            TableRelation = "Coffee Work Schedule"."Entry No.";
+            // TableRelation = "Coffee Work Schedule"."Entry No."; // Table merged into Employee Shift
         }
 
         field(6; "Shift Code"; Code[20])
@@ -195,6 +195,83 @@ table 99541 "Coffee Attendance Day"
         field(29; "Processed for Payroll"; Boolean)
         {
             Caption = 'Processed for Payroll';
+            DataClassification = CustomerContent;
+        }
+
+        // ===== OVERTIME REQUEST FIELDS (MERGED) =====
+        field(200; "Overtime Requested"; Boolean)
+        {
+            Caption = 'Overtime Requested';
+            DataClassification = CustomerContent;
+            InitValue = false;
+        }
+
+        field(201; "Overtime Type"; Option)
+        {
+            Caption = 'Overtime Type';
+            DataClassification = CustomerContent;
+            OptionMembers = " ",Weekday,Weekend,Holiday,"Night Shift";
+            OptionCaption = ' ,Weekday,Weekend,Holiday,Night Shift';
+        }
+
+        field(202; "Overtime Hours Requested"; Decimal)
+        {
+            Caption = 'Overtime Hours Requested';
+            DataClassification = CustomerContent;
+            MinValue = 0;
+        }
+
+        field(203; "Overtime Hours Approved"; Decimal)
+        {
+            Caption = 'Overtime Hours Approved';
+            DataClassification = CustomerContent;
+            MinValue = 0;
+        }
+
+        field(204; "Overtime Hours Actual"; Decimal)
+        {
+            Caption = 'Overtime Hours Actual';
+            DataClassification = CustomerContent;
+            MinValue = 0;
+        }
+
+        field(205; "Overtime Status"; Option)
+        {
+            Caption = 'Overtime Status';
+            DataClassification = CustomerContent;
+            OptionMembers = " ",Submitted,Approved,Rejected,Completed,Cancelled;
+            OptionCaption = ' ,Submitted,Approved,Rejected,Completed,Cancelled';
+        }
+
+        field(206; "Overtime Reason"; Text[250])
+        {
+            Caption = 'Overtime Reason';
+            DataClassification = CustomerContent;
+        }
+
+        field(207; "Overtime Rate Multiplier"; Decimal)
+        {
+            Caption = 'Overtime Rate Multiplier';
+            DataClassification = CustomerContent;
+            InitValue = 1.5;
+            MinValue = 1.0;
+        }
+
+        field(208; "Overtime Approved By"; Code[50])
+        {
+            Caption = 'Overtime Approved By';
+            DataClassification = CustomerContent;
+        }
+
+        field(209; "Overtime Approval Date"; DateTime)
+        {
+            Caption = 'Overtime Approval Date';
+            DataClassification = CustomerContent;
+        }
+
+        field(210; "Overtime Rejection Reason"; Text[250])
+        {
+            Caption = 'Overtime Rejection Reason';
             DataClassification = CustomerContent;
         }
 

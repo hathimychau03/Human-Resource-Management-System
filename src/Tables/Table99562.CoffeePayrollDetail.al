@@ -37,8 +37,8 @@ table 99562 "Coffee Payroll Detail"
         {
             Caption = 'Line Type';
             DataClassification = CustomerContent;
-            OptionMembers = Earning,Allowance,Bonus,Deduction,Insurance,Tax;
-            OptionCaption = 'Earning,Allowance,Bonus,Deduction,Insurance,Tax';
+            OptionMembers = "Regular Pay","Overtime Pay","Holiday Pay","Night Shift Pay",Allowance,Benefit,Bonus,Penalty,Deduction,Insurance,Tax;
+            OptionCaption = 'Regular Pay,Overtime Pay,Holiday Pay,Night Shift Pay,Allowance,Benefit,Bonus,Penalty,Deduction,Insurance,Tax';
         }
 
         field(6; "Component Code"; Code[20])
@@ -129,6 +129,41 @@ table 99562 "Coffee Payroll Detail"
         {
             Caption = 'Notes';
             DataClassification = CustomerContent;
+        }
+
+        // ===== PENALTY/BONUS FIELDS (MERGED) =====
+        field(50; "Penalty Category"; Option)
+        {
+            Caption = 'Penalty Category';
+            DataClassification = CustomerContent;
+            OptionMembers = " ",Attendance,Performance,Discipline,Safety,"Customer Service",Sales,Quality;
+            OptionCaption = ' ,Attendance,Performance,Discipline,Safety,Customer Service,Sales,Quality';
+        }
+
+        field(51; "Severity Level"; Option)
+        {
+            Caption = 'Severity Level';
+            DataClassification = CustomerContent;
+            OptionMembers = " ",Low,Medium,High,Critical;
+            OptionCaption = ' ,Low,Medium,High,Critical';
+        }
+
+        field(52; "Is Recurring"; Boolean)
+        {
+            Caption = 'Is Recurring';
+            DataClassification = CustomerContent;
+            InitValue = false;
+            
+            // True for monthly allowances/benefits
+        }
+
+        field(53; "Compensation Type Code"; Code[20])
+        {
+            Caption = 'Compensation Type Code';
+            DataClassification = CustomerContent;
+            TableRelation = "Coffee Compensation Type"."Type Code";
+            
+            // Link to new merged Compensation Type table
         }
 
         field(20; "Created Date"; DateTime)

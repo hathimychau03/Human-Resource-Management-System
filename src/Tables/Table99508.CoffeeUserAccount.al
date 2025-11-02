@@ -180,6 +180,138 @@ table 99508 "Coffee User Account"
             Caption = 'Modified By';
             DataClassification = CustomerContent;
         }
+
+        // ===== PROFILE MANAGEMENT FIELDS =====
+        field(29; "Profile Photo Path"; Text[250])
+        {
+            Caption = 'Profile Photo Path';
+            DataClassification = CustomerContent;
+        }
+
+        field(30; "Can Manage Users"; Boolean)
+        {
+            Caption = 'Can Manage Users';
+            DataClassification = CustomerContent;
+            InitValue = false;
+
+            trigger OnValidate()
+            begin
+                // Only ADMIN and MANAGER can manage users
+                if "Can Manage Users" and not (Role in [Role::ADMIN, Role::MANAGER]) then
+                    Error('Only Admin and Manager can manage users');
+            end;
+        }
+
+        field(31; "Can Approve Changes"; Boolean)
+        {
+            Caption = 'Can Approve Profile Changes';
+            DataClassification = CustomerContent;
+            InitValue = false;
+
+            trigger OnValidate()
+            begin
+                // Only ADMIN and MANAGER can approve changes
+                if "Can Approve Changes" and not (Role in [Role::ADMIN, Role::MANAGER]) then
+                    Error('Only Admin and Manager can approve changes');
+            end;
+        }
+
+        field(32; "Managed Store Code"; Code[20])
+        {
+            Caption = 'Managed Store Code';
+            DataClassification = CustomerContent;
+            TableRelation = "Coffee Store"."Store Code";
+
+            trigger OnValidate()
+            begin
+                // Only MANAGER role should have a managed store
+                if ("Managed Store Code" <> '') and (Role <> Role::MANAGER) then
+                    Error('Only Manager role can be assigned to a store');
+            end;
+        }
+
+        field(33; "Approval Required"; Boolean)
+        {
+            Caption = 'Changes Require Approval';
+            DataClassification = CustomerContent;
+            InitValue = true;
+
+            trigger OnValidate()
+            begin
+                // STAFF always requires approval
+                if (Role = Role::STAFF) and not "Approval Required" then
+                    Error('Staff accounts always require approval for changes');
+            end;
+        }
+
+        field(34; "Last Profile Update Date"; DateTime)
+        {
+            Caption = 'Last Profile Update Date';
+            DataClassification = CustomerContent;
+        }
+
+        field(35; "Last Profile Updated By"; Code[50])
+        {
+            Caption = 'Last Profile Updated By';
+            DataClassification = CustomerContent;
+        }
+
+        field(36; "Pending Changes Count"; Integer)
+        {
+            Caption = 'Pending Changes Count';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = count("Coffee Profile Change Request" where("User ID" = field("User ID"), Status = const(Pending)));
+        }
+
+        field(37; "Account Status"; Option)
+        {
+            Caption = 'Account Status';
+            DataClassification = CustomerContent;
+            OptionMembers = Active,Inactive,Suspended,PendingApproval,Locked;
+            OptionCaption = 'Active,Inactive,Suspended,Pending Approval,Locked';
+            InitValue = Active;
+        }
+
+        field(38; "Account Created By Role"; Option)
+        {
+            Caption = 'Created By Role';
+            DataClassification = CustomerContent;
+            OptionMembers = STAFF,MANAGER,ADMIN;
+            OptionCaption = 'Staff,Manager,Admin';
+            Editable = false;
+        }
+
+        field(39; "Account Approved By"; Code[50])
+        {
+            Caption = 'Account Approved By';
+            DataClassification = CustomerContent;
+        }
+
+        field(40; "Account Approval Date"; DateTime)
+        {
+            Caption = 'Account Approval Date';
+            DataClassification = CustomerContent;
+        }
+
+        field(41; "Deletion Requested"; Boolean)
+        {
+            Caption = 'Deletion Requested';
+            DataClassification = CustomerContent;
+            InitValue = false;
+        }
+
+        field(42; "Deletion Requested By"; Code[50])
+        {
+            Caption = 'Deletion Requested By';
+            DataClassification = CustomerContent;
+        }
+
+        field(43; "Deletion Request Date"; DateTime)
+        {
+            Caption = 'Deletion Request Date';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

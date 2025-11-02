@@ -121,15 +121,15 @@ page 99501 "Coffee Store List"
 
         area(navigation)
         {
-            action("Store Performance")
-            {
-                ApplicationArea = All;
-                Caption = 'Performance Metrics';
-                Image = Statistics;
-                RunObject = page "Coffee Performance List";
-                RunPageLink = "Store Code" = field("Store Code");
-                ToolTip = 'View performance metrics for this store.';
-            }
+            // action("Store Performance")
+            // {
+            //     ApplicationArea = All;
+            //     Caption = 'Performance Metrics';
+            //     Image = Statistics;
+            //     // RunObject = page "Coffee Performance List"; // Table deleted, moved to Employee JSON
+            //     // RunPageLink = "Store Code" = field("Store Code");
+            //     ToolTip = 'View performance metrics for this store.';
+            // }
         }
     }
 }

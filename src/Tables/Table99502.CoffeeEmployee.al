@@ -96,7 +96,7 @@ table 99502 "Coffee Employee"
         {
             Caption = 'Position Code';
             DataClassification = CustomerContent;
-            TableRelation = "Coffee Position".Code;
+            TableRelation = "Coffee Master Data".Code where("Entry Type" = const(Position));
         }
 
         field(14; "Department"; Text[50])
@@ -109,14 +109,14 @@ table 99502 "Coffee Employee"
         {
             Caption = 'Department Code';
             DataClassification = CustomerContent;
-            TableRelation = "Coffee Department".Code;
+            TableRelation = "Coffee Master Data".Code where("Entry Type" = const(Department));
         }
 
         field(142; "Salary Grade Code"; Code[20])
         {
             Caption = 'Salary Grade Code';
             DataClassification = CustomerContent;
-            TableRelation = "Coffee Salary Grade".Code;
+            TableRelation = "Coffee Master Data".Code where("Entry Type" = const("Salary Grade"));
         }
 
         field(15; "Store Code"; Code[20])
@@ -289,6 +289,129 @@ table 99502 "Coffee Employee"
         field(2993; "Termination Reason"; Text[250])
         {
             Caption = 'Termination Reason';
+            DataClassification = CustomerContent;
+        }
+
+        // ===== PROFILE MANAGEMENT FIELDS =====
+        field(2994; "Profile Editable By Employee"; Boolean)
+        {
+            Caption = 'Profile Editable By Employee';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
+
+        field(2995; "Last Profile Change Date"; DateTime)
+        {
+            Caption = 'Last Profile Change Date';
+            DataClassification = CustomerContent;
+        }
+
+        field(2996; "Last Profile Changed By"; Code[50])
+        {
+            Caption = 'Last Profile Changed By';
+            DataClassification = CustomerContent;
+        }
+
+        field(2997; "Pending Profile Changes"; Integer)
+        {
+            Caption = 'Pending Profile Changes';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = count("Coffee Profile Change Request" where("Employee Code" = field("Employee Code"), Status = const(Pending)));
+        }
+
+        field(2998; "Profile Locked"; Boolean)
+        {
+            Caption = 'Profile Locked';
+            DataClassification = CustomerContent;
+            InitValue = false;
+        }
+
+        field(2999; "Profile Lock Reason"; Text[250])
+        {
+            Caption = 'Profile Lock Reason';
+            DataClassification = CustomerContent;
+        }
+
+        // ===== JSON FIELDS FOR OPTIMIZED DATABASE =====
+        field(3000; "Dependents JSON"; Text[2000])
+        {
+            Caption = 'Dependents JSON';
+            DataClassification = CustomerContent;
+            
+            // JSON Structure:
+            // [
+            //   {"name":"Nguyen Van A","relation":"Spouse","dob":"1990-01-01","taxDependent":true,"insuranceDependent":true},
+            //   {"name":"Nguyen Van B","relation":"Child","dob":"2015-05-05","taxDependent":true,"insuranceDependent":false}
+            // ]
+        }
+
+        field(3001; "Certificates JSON"; Text[2000])
+        {
+            Caption = 'Certificates JSON';
+            DataClassification = CustomerContent;
+            
+            // JSON Structure:
+            // [
+            //   {"type":"Education","name":"Bachelor in Business","issueDate":"2015-06-01","expiryDate":null,"verified":true},
+            //   {"type":"Professional","name":"CPA","issueDate":"2018-03-15","expiryDate":"2025-03-15","verified":true},
+            //   {"type":"Language","name":"TOEIC 850","issueDate":"2020-01-10","expiryDate":"2022-01-10","verified":false}
+            // ]
+        }
+
+        field(3002; "Performance Metrics JSON"; Text[2000])
+        {
+            Caption = 'Performance Metrics JSON';
+            DataClassification = CustomerContent;
+            
+            // JSON Structure:
+            // {
+            //   "attendanceScore":95.5,
+            //   "customerServiceScore":88.0,
+            //   "salesTarget":100000000,
+            //   "salesActual":95000000,
+            //   "salesAchievement":95.0,
+            //   "qualityScore":92.0,
+            //   "teamworkScore":90.0,
+            //   "lastEvaluationDate":"2025-10-01",
+            //   "nextEvaluationDate":"2026-01-01"
+            // }
+        }
+
+        field(3004; "Tax Dependents Count"; Integer)
+        {
+            Caption = 'Tax Dependents Count';
+            DataClassification = CustomerContent;
+            MinValue = 0;
+            
+            // Count of dependents with taxDependent = true
+        }
+
+        field(3005; "Last Performance Score"; Decimal)
+        {
+            Caption = 'Last Performance Score';
+            DataClassification = CustomerContent;
+            MinValue = 0;
+            MaxValue = 100;
+        }
+
+        field(3006; "Performance Rating"; Option)
+        {
+            Caption = 'Performance Rating';
+            DataClassification = CustomerContent;
+            OptionMembers = " ",Poor,Fair,Good,"Very Good",Excellent;
+            OptionCaption = ' ,Poor,Fair,Good,Very Good,Excellent';
+        }
+
+        field(3007; "Last Evaluation Date"; Date)
+        {
+            Caption = 'Last Evaluation Date';
+            DataClassification = CustomerContent;
+        }
+
+        field(3008; "Next Evaluation Date"; Date)
+        {
+            Caption = 'Next Evaluation Date';
             DataClassification = CustomerContent;
         }
 

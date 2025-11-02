@@ -74,13 +74,13 @@ page 99512 "Coffee HR Dashboard"
                 Caption = 'Attendance Management';
                 Image = ResourcePlanning;
 
-                action("Attendance Records")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Attendance Records';
-                    RunObject = page "Coffee Attendance List";
-                    ToolTip = 'View and manage attendance records.';
-                }
+                // action("Attendance Records")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Attendance Records';
+                //     RunObject = page "Coffee Attendance Day List"; // TODO: Create this page
+                //     ToolTip = 'View and manage attendance records.';
+                // }
 
                 action("Leave Requests")
                 {
@@ -96,13 +96,13 @@ page 99512 "Coffee HR Dashboard"
                 Caption = 'Payroll Management';
                 Image = ResourcePlanning;
 
-                action("Payroll")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Payroll Records';
-                    RunObject = page "Coffee Payroll List";
-                    ToolTip = 'Manage employee payroll and compensation.';
-                }
+                // action("Payroll")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Payroll Records';
+                //     RunObject = page "Coffee Payroll Header List"; // TODO: Create this page
+                //     ToolTip = 'Manage employee payroll and compensation.';
+                // }
             }
 
             group("Performance Management")
@@ -110,13 +110,13 @@ page 99512 "Coffee HR Dashboard"
                 Caption = 'Performance Management';
                 Image = Statistics;
 
-                action("Performance Metrics")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Performance Metrics';
-                    RunObject = page "Coffee Performance List";
-                    ToolTip = 'Manage employee performance evaluations.';
-                }
+                // action("Performance Metrics")
+                // {
+                //     ApplicationArea = All;
+                //     Caption = 'Performance Metrics';
+                //     // RunObject = page "Coffee Performance List"; // Table deleted, moved to Employee JSON
+                //     ToolTip = 'Manage employee performance evaluations.';
+                // }
             }
 
             group("System Management")
